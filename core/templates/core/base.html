@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hospital Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'core/styles.css' %}">
+</head>
+<body>
+    <a class="skip-link" href="#content">Skip to main content</a>
+    <header class="site-header">
+        <div class="brand">
+            <span class="pulse" aria-hidden="true"></span>
+            <div>
+                <p class="eyebrow">Care Operations</p>
+                <h1>Hospital Management</h1>
+            </div>
+        </div>
+        <nav aria-label="Primary">
+            <ul>
+                {% if request.session.user_id and request.session.role == 'patient' %}
+                    <li><a href="{% url 'patient-dashboard' %}">Patient Dashboard</a></li>
+                    <li><a href="{% url 'patient-appointment-create' %}">Book Appointment</a></li>
+                    <li><a href="{% url 'logout' %}">Logout ({{ request.session.username }})</a></li>
+                {% elif request.session.user_id and request.session.role == 'doctor' %}
+                    <li><a href="{% url 'doctor-dashboard' %}">Doctor Dashboard</a></li>
+                    <li><a href="{% url 'logout' %}">Logout ({{ request.session.username }})</a></li>
+                {% else %}
+                    <li><a href="{% url 'patient-login' %}">Patient Login</a></li>
+                    <li><a href="{% url 'doctor-login' %}">Doctor Login</a></li>
+                    <li><a href="{% url 'patient-register' %}">Patient Register</a></li>
+                    <li><a href="{% url 'doctor-register' %}">Doctor Register</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+
+    <main id="content" class="page-shell">
+        {% if messages %}
+            <ul class="flash-list" role="status" aria-live="polite">
+                {% for message in messages %}
+                    <li class="flash {{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

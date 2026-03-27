@@ -1,0 +1,12 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<section class="form-page">
+    <h2>Book Appointment</h2>
+    <form method="post" class="record-form" novalidate>
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Schedule</button>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">Patient Flow</p>
+        <h2>Welcome, {{ patient.full_name }}</h2>
+        <p class="hero-copy">Book appointments and track your upcoming visits.</p>
+    </div>
+</section>
+
+<section class="grid">
+    <article class="panel panel-wide">
+        <div class="panel-title-row">
+            <h3>My Appointments</h3>
+            <a href="{% url 'patient-appointment-create' %}">Book</a>
+        </div>
+        <ul class="record-list appointments">
+            {% for appointment in appointments %}
+                <li>
+                    <strong>{{ appointment.doctor.full_name }}</strong>
+                    <span>{{ appointment.scheduled_for|date:'M d, Y H:i' }} | {{ appointment.reason }} | {{ appointment.status|title }}</span>
+                </li>
+            {% empty %}
+                <li>No appointments found.</li>
+            {% endfor %}
+        </ul>
+    </article>
+</section>
+{% endblock %}

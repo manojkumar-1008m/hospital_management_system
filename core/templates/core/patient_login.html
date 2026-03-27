@@ -1,0 +1,13 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<section class="form-page">
+    <h2>Patient Login</h2>
+    <form method="post" class="record-form" novalidate>
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Login</button>
+    </form>
+    <p>Need an account? <a href="{% url 'patient-register' %}">Register as patient</a></p>
+</section>
+{% endblock %}

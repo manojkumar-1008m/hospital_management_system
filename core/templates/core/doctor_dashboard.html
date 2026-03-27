@@ -1,0 +1,39 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">Doctor Flow</p>
+        <h2>Welcome, {{ doctor.full_name }}</h2>
+        <p class="hero-copy">Review your appointments and update visit status.</p>
+    </div>
+</section>
+
+<section class="grid">
+    <article class="panel panel-wide">
+        <div class="panel-title-row">
+            <h3>Assigned Appointments</h3>
+        </div>
+        <ul class="record-list appointments">
+            {% for appointment in appointments %}
+                <li>
+                    <strong>{{ appointment.patient.full_name }}</strong>
+                    <span>{{ appointment.scheduled_for|date:'M d, Y H:i' }} | {{ appointment.reason }} | {{ appointment.status|title }}</span>
+                    {% if appointment.status == 'booked' %}
+                        <form method="post" action="{% url 'doctor-appointment-update' appointment.id 'completed' %}" class="inline-form">
+                            {% csrf_token %}
+                            <button type="submit">Complete</button>
+                        </form>
+                        <form method="post" action="{% url 'doctor-appointment-update' appointment.id 'cancelled' %}" class="inline-form">
+                            {% csrf_token %}
+                            <button type="submit">Cancel</button>
+                        </form>
+                    {% endif %}
+                </li>
+            {% empty %}
+                <li>No appointments assigned.</li>
+            {% endfor %}
+        </ul>
+    </article>
+</section>
+{% endblock %}
